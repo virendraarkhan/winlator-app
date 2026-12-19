@@ -68,6 +68,7 @@ import com.winlator.inputcontrols.InputControlsManager;
 import com.winlator.math.Mathf;
 import com.winlator.renderer.GLRenderer;
 import com.winlator.services.ForegroundService;
+import com.winlator.widget.AviraTouchpadOverlay;
 import com.winlator.widget.FrameRating;
 import com.winlator.widget.InputControlsView;
 import com.winlator.widget.MagnifierView;
@@ -106,6 +107,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
     private XServerView xServerView;
     private InputControlsView inputControlsView;
     private TouchpadView touchpadView;
+    private AviraTouchpadOverlay aviraTouchpadOverlay;
     private XEnvironment environment;
     private DrawerLayout drawerLayout;
     private Container container;
@@ -613,6 +615,9 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
         inputControlsView.setXServer(xServer);
         inputControlsView.setVisibility(View.GONE);
         rootView.addView(inputControlsView);
+
+        aviraTouchpadOverlay = new AviraTouchpadOverlay(this, xServer, touchpadView);
+        rootView.addView(aviraTouchpadOverlay);
 
         if (container != null && container.getHUDMode() != FrameRating.Mode.DISABLED.ordinal()) {
             frameRating = new FrameRating(this);
