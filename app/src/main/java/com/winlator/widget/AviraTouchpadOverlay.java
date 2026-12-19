@@ -44,7 +44,6 @@ public class AviraTouchpadOverlay extends FrameLayout {
         LayoutParams launcherParams = new LayoutParams(dp(112), dp(42), Gravity.BOTTOM | Gravity.RIGHT);
         launcherParams.setMargins(0, 0, dp(14), dp(18));
         addView(launcher, launcherParams);
-        launcher.setOnClickListener(v -> panel.setVisibility(panel.getVisibility() == VISIBLE ? GONE : VISIBLE));
         makeDraggable(launcher, launcherParams, true);
 
         panel = new FrameLayout(context);
@@ -74,7 +73,21 @@ public class AviraTouchpadOverlay extends FrameLayout {
         hideParams.leftMargin = dp(4);
         header.addView(hide, hideParams);
         content.addView(header);
-        makeDraggable(title, panelParams, false);
+        title.setOnTouchListener((v, event) -> {
+            switch (event.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    dragX = event.getRawX();
+                    dragY = event.getRawY();
+                    return true;
+                case MotionEvent.ACTION_MOVE:
+                    panel.setTranslationX(panel.getTranslationX() + event.getRawX() - dragX);
+                    panel.setTranslationY(panel.getTranslationY() + event.getRawY() - dragY);
+                    dragX = event.getRawX();
+                    dragY = event.getRawY();
+                    return true;
+            }
+            return true;
+        });
         smaller.setOnClickListener(v -> resize(-24));
         larger.setOnClickListener(v -> resize(24));
         hide.setOnClickListener(v -> panel.setVisibility(GONE));
